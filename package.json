@@ -57,7 +57,7 @@
     "i18next": "^25.3.2",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "react-hook-form": "^7.61.1",
+    "react-hook-form": "^7.64.0",
     "react-i18next": "^15.6.1",
     "react-scan": "^0.4.3",
     "sonner": "^2.0.6",
