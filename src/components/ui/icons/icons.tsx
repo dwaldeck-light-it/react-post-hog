@@ -26,6 +26,7 @@ const AVAILABLE_ICONIFY_ICONS = {
   Eye: "eye",
   EyeOff: "eye-off",
   Lock: "lock",
+  Ban: "ban",
 };
 
 export const initializeIcons = () => {
