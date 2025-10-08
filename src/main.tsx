@@ -16,6 +16,7 @@ import "@/styles.css";
 import { env } from "./config/env";
 import { TooltipProvider } from "./components/ui/tooltip";
 
+import { PostHogProvider } from "./post-hog";
 initializeSentry();
 initializeIcons();
 scan({ enabled: Boolean(env.VITE_APP_ENV === "local" && env.VITE_ENABLE_REACT_SCAN) });
@@ -27,14 +28,16 @@ if (!rootElement.innerHTML) {
 
   root.render(
     <StrictMode>
-      <I18nextProvider>
-        <QueryClientProvider client={queryClient}>
-          <TooltipProvider>
-            <RouterProvider router={router} />
-            <Toaster />
-          </TooltipProvider>
-        </QueryClientProvider>
-      </I18nextProvider>
+      <PostHogProvider>
+        <I18nextProvider>
+          <QueryClientProvider client={queryClient}>
+            <TooltipProvider>
+              <RouterProvider router={router} />
+              <Toaster />
+            </TooltipProvider>
+          </QueryClientProvider>
+        </I18nextProvider>
+      </PostHogProvider>
     </StrictMode>,
   );
 }

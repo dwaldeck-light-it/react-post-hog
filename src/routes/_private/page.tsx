@@ -1,15 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useFeatureFlagEnabled, usePostHog } from "posthog-js/react";
 
-import { useTranslation } from "@/i18n";
+import { FeatureNotAvailable } from "./-components/feature-not-available";
+import { WelcomeMessage } from "./-components/welcome-message";
 
 const HomePage = () => {
-  const { t } = useTranslation();
+  const posthog = usePostHog();
+  const showWelcomeMessage = useFeatureFlagEnabled("feature-a");
 
-  return (
-    <div className="flex flex-col gap-4">
-      <h3>{t("greetings.home")}</h3>
-    </div>
-  );
+  posthog?.identify("daniela@test.com", {
+    is_beta_tester: true,
+  });
+
+  if (!showWelcomeMessage) {
+    return <FeatureNotAvailable />;
+  }
+
+  return <WelcomeMessage />;
 };
 
-export const Route = createFileRoute("/_private/")({ component: HomePage });
+export const Route = createFileRoute("/_private/")({
+  component: HomePage,
+});
