@@ -16,7 +16,7 @@ import "@/styles.css";
 import { env } from "./config/env";
 import { TooltipProvider } from "./components/ui/tooltip";
 
-import { PostHogProvider } from "./post-hog";
+import { PostHogProvider } from "./config/post-hog";
 initializeSentry();
 initializeIcons();
 scan({ enabled: Boolean(env.VITE_APP_ENV === "local" && env.VITE_ENABLE_REACT_SCAN) });

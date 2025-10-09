@@ -6,11 +6,12 @@ import { WelcomeMessage } from "./-components/welcome-message";
 
 const HomePage = () => {
   const posthog = usePostHog();
-  const showWelcomeMessage = useFeatureFlagEnabled("feature-a");
 
-  posthog?.identify("daniela@test.com", {
-    is_beta_tester: true,
+  posthog.identify("daniela@test.com", {
+    is_beta_tester: false,
   });
+
+  const showWelcomeMessage = useFeatureFlagEnabled("feature-a");
 
   if (!showWelcomeMessage) {
     return <FeatureNotAvailable />;
